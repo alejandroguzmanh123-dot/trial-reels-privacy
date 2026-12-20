@@ -185,7 +185,28 @@
 <script>
 (function () {
   "use strict";
-  var BRIDGE = "http://127.0.0.1:8787";
+  // Backend base URL: ?bridge=https://... (e.g. temporary HTTPS tunnel) > sessionStorage > local bridge
+  var BRIDGE = (function () {
+    var fallback = "http://127.0.0.1:8787";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = params.get("bridge");
+      if (fromUrl && fromUrl.indexOf("https://") === 0) {
+        fromUrl = fromUrl.replace(/\/+$/, "");
+        try { sessionStorage.setItem("tiktok_bridge", fromUrl); } catch (e) {}
+        params.delete("bridge");
+        var qs = params.toString();
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+        }
+        return fromUrl;
+      }
+      var saved = null;
+      try { saved = sessionStorage.getItem("tiktok_bridge"); } catch (e) {}
+      if (saved && saved.indexOf("https://") === 0) return saved.replace(/\/+$/, "");
+    } catch (e) {}
+    return fallback;
+  })();
   var AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/?client_key=sbawkaqoqikrvlo6p3&scope=user.info.basic,video.upload,video.publish&response_type=code&redirect_uri=https%3A%2F%2Falejandroguzmanh123-dot.github.io%2Ftrial-reels-privacy%2F&state=demo_audit_1";
   var PRIVACY_LABELS = {
     PUBLIC_TO_EVERYONE: "Everyone",
