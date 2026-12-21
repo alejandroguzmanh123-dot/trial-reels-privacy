@@ -1,5 +1,8 @@
-# Trial Reels Alejandro — Privacy Policy
+# ClipPulse Studio
 
-Public privacy policy for the personal, single-user Meta app **Trial Reels Alejandro**.
+Short-form video publishing studio for independent creators.
 
-Live page: https://alejandroguzmanh123-dot.github.io/trial-reels-privacy/
+Live site: https://alejandroguzmanh123-dot.github.io/trial-reels-privacy/
+
+- [Privacy Policy](privacy.html)
+- [Terms of Service](terms.html)

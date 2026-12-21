@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Alejandro Reels — TikTok Creator Studio</title>
+<meta name="description" content="ClipPulse Studio is a short-form video publishing studio for independent creators. Connect TikTok, review your post settings and publish or save drafts.">
+<title>ClipPulse Studio — Short-form video publishing studio for independent creators</title>
 <style>
   :root { --bg:#0f0f12; --card:#18181d; --line:#2a2a32; --text:#f1f1f3; --muted:#a0a0aa; --accent:#fe2c55; --cyan:#25f4ee; }
   * { box-sizing: border-box; }
@@ -12,7 +12,25 @@
          background: var(--bg); color: var(--text); line-height: 1.5; }
   header.top { display:flex; align-items:center; justify-content:space-between; padding: 16px 28px; border-bottom:1px solid var(--line); }
   .brand { font-weight: 700; font-size: 1.15rem; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand svg { flex:none; }
   .brand span { color: var(--cyan); }
+  .topnav a { color: var(--muted); text-decoration:none; margin-left:18px; font-size:.92rem; }
+  .topnav a:hover { color: var(--text); }
+  .hero { padding: 34px 8px 30px; text-align:center; }
+  .hero .eyebrow { display:inline-block; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:#e6c068; border:1px solid #3a3322; border-radius:999px; padding:3px 12px; margin-bottom:14px; }
+  .hero h1 { font-size: 2.2rem; margin: 0 0 10px; }
+  .hero h1 span { color: var(--cyan); }
+  .hero p.tag { font-size:1.15rem; color:#e6c068; margin:0 0 12px; font-weight:600; }
+  .hero p.sub { color: var(--muted); max-width: 720px; margin: 0 auto; }
+  .features { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin: 26px 0 8px; text-align:left; }
+  @media (max-width: 860px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } .hero h1 { font-size:1.7rem; } }
+  .feature { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .feature b { display:block; margin-bottom:6px; }
+  .feature span { color: var(--muted); font-size:.9rem; }
+  .feature i { font-style:normal; color: var(--cyan); font-weight:700; margin-right:6px; }
+  .studio-title { margin: 34px 0 14px; }
   .brand small { color: var(--muted); font-weight: 400; margin-left: 8px; }
   main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
@@ -69,11 +87,32 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">Alejandro <span>Reels</span><small>TikTok Creator Studio</small></div>
-  <div id="topUser" class="hint"></div>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16161c" stroke="#2a2a32"/><path d="M6 34h10l4-12 6 22 5-16 4 6h23" fill="none" stroke="#e6c068" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 22l12 10-12 10z" fill="#25f4ee"/></svg>Clip<span>Pulse</span> Studio<small>for independent creators</small></div>
+  <div style="display:flex;align-items:center">
+    <nav class="topnav" aria-label="Site"><a href="#studio">Studio</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <div id="topUser" class="hint" style="margin-left:18px"></div>
+  </div>
 </header>
 
 <main>
+  <!-- Public product hero -->
+  <section class="hero" id="about">
+    <div class="eyebrow">Open to every creator</div>
+    <h1><span>ClipPulse</span> Studio</h1>
+    <p class="tag">Short-form video publishing studio for independent creators</p>
+    <p class="sub">ClipPulse Studio is a public web app that helps independent creators publish their short-form videos to TikTok with full control.
+      Any creator can connect their own TikTok account securely with TikTok Login Kit, review the video and configure its caption, privacy level,
+      comments, Duet and Stitch, give explicit consent, and then publish it directly to TikTok or send it to their TikTok drafts to finish in the app.
+      Nothing is posted without the creator's review and confirmation.</p>
+    <div class="features">
+      <div class="feature"><b><i>1</i>Connect TikTok</b><span>Sign in with TikTok (Login Kit) and authorize ClipPulse Studio to post on your behalf. Your profile is shown only after you connect.</span></div>
+      <div class="feature"><b><i>2</i>Review &amp; configure</b><span>Preview your video and set the caption, who can view it, and whether comments, Duets and Stitches are allowed.</span></div>
+      <div class="feature"><b><i>3</i>Publish direct</b><span>Post straight to your TikTok profile with the Direct Post API, after you explicitly confirm the post.</span></div>
+      <div class="feature"><b><i>4</i>Send to drafts</b><span>Or send the video to your TikTok inbox as a draft and finish editing and posting it in the TikTok app.</span></div>
+    </div>
+  </section>
+
+  <h2 class="studio-title" id="studio">Publishing studio</h2>
   <div id="banner"></div>
 
   <!-- Login -->
@@ -174,11 +213,11 @@
 </main>
 
 <footer>
-  <div>© 2026 Alejandro Reels — personal creator tool by Alejandro Guzmán Hernández</div>
+  <div>© 2026 ClipPulse Studio — short-form video publishing studio for independent creators. Not affiliated with TikTok.</div>
   <nav>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
-    <a href="mailto:alejandro.guzman.h123@gmail.com">Contact</a>
+    <a href="mailto:alejandro-guzman-h123-cnz9p1@mail.grokbot.com">Support: alejandro-guzman-h123-cnz9p1@mail.grokbot.com</a>
   </nav>
 </footer>
 
@@ -234,7 +273,7 @@
   }
 
   function bridgeDown(err) {
-    notice($("banner"), "err", "Could not reach the local TikTok bridge at <code>127.0.0.1:8787</code>. Start <code>demo_bridge.py</code> and reload. " + esc(err && err.message || ""));
+    notice($("banner"), "err", "The ClipPulse Studio publishing service is not reachable right now. Please try again later. " + esc(err && err.message || ""));
   }
 
   function showConnected(data) {
@@ -338,7 +377,7 @@
     }
     if (state.posting) problems.push("");
     $("publishBtn").disabled = problems.length > 0;
-    $("publishBtn").textContent = m === "direct" ? "Publish to TikTok" : "Send to TikTok Drafts";
+    $("publishBtn").textContent = m === "direct" ? "Publish Direct" : "Send to Drafts";
     $("publishBtn").title = problems.filter(Boolean).join(" ");
     return problems.filter(Boolean);
   }
